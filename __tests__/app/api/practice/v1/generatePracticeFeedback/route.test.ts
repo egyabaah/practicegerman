@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { LanguageCode } from "@/enums/language-codes";
 import { LanguageLevel } from "@/enums/language-levels";
-import { MAX_SENTENCE_LENGTH, PRACTICE_REQUESTS_PER_MINUTE } from "@/constants/general";
+import { MAX_SENTENCE_LENGTH, PRACTICE_REQUESTS_PER_DAY, PRACTICE_REQUESTS_PER_MINUTE } from "@/constants/general";
 
 const { generatePracticeFeedback } = vi.hoisted(() => ({ generatePracticeFeedback: vi.fn() }));
 vi.mock("@/app/api/practice/v1/generatePracticeFeedback/generatePracticeFeedback", () => ({
@@ -33,6 +33,10 @@ describe("POST /api/practice/v1/generatePracticeFeedback", () => {
     beforeEach(() => {
         generatePracticeFeedback.mockReset();
         generatePracticeFeedback.mockResolvedValue({ data: { corrected_sentences: "Ich gehe zur Schule." }, error: null });
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
     });
 
     it("returns 200 with the feedback for a valid request", async () => {
@@ -83,5 +87,31 @@ describe("POST /api/practice/v1/generatePracticeFeedback", () => {
         expect(blocked.status).toBe(429);
         expect(Number(blocked.headers.get("Retry-After"))).toBeGreaterThan(0);
         expect(generatePracticeFeedback).toHaveBeenCalledTimes(PRACTICE_REQUESTS_PER_MINUTE);
+    });
+
+    it("returns 429 once an IP reaches the daily limit, and allows it again a day later", async () => {
+        vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-01-01T08:00:00Z") });
+        const ip = "198.51.100.43";
+        const minutesPassed = (minutes: number) => vi.setSystemTime(Date.now() + minutes * 60_000);
+
+        for (let i = 0; i < PRACTICE_REQUESTS_PER_DAY; i++) {
+            expect((await POST(makeRequest(validBody, ip))).status).toBe(200);
+            minutesPassed(1);
+        }
+        const blocked = await POST(makeRequest(validBody, ip));
+        expect(blocked.status).toBe(429);
+        expect((await blocked.json()).error).toContain("try again in about 24 hours");
+        expect(generatePracticeFeedback).toHaveBeenCalledTimes(PRACTICE_REQUESTS_PER_DAY);
+
+        minutesPassed(24 * 60);
+        expect((await POST(makeRequest(validBody, ip))).status).toBe(200);
+    });
+
+    it("does not count invalid requests towards the limit", async () => {
+        const ip = "198.51.100.44";
+        for (let i = 0; i < PRACTICE_REQUESTS_PER_DAY + 1; i++) {
+            expect((await POST(makeRequest({ ...validBody, targetSentence: "Hi" }, ip))).status).toBe(400);
+        }
+        expect((await POST(makeRequest(validBody, ip))).status).toBe(200);
     });
 });

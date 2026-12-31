@@ -37,21 +37,12 @@ function errorResponse(error: string, status: number, headers?: HeadersInit) {
     return Response.json(body, { status, headers });
 }
 
+function tooManyRequests(error: string, retryAfterSeconds: number) {
+    return errorResponse(error, 429, { "Retry-After": String(retryAfterSeconds) });
+}
+
 export async function POST(request: NextRequest) {
     try {
-        // Refuse callers who send too many requests, before any work is done
-        const clientIp = getClientIp(request.headers);
-        for (const limiter of [perMinuteLimiter, perDayLimiter]) {
-            const { allowed, retryAfterSeconds } = limiter(clientIp);
-            if (!allowed) {
-                return errorResponse(
-                    `Too many requests. Please wait ${retryAfterSeconds} seconds and try again.`,
-                    429,
-                    { "Retry-After": String(retryAfterSeconds) },
-                );
-            }
-        }
-
         // Parse and validate the request body
         let body: unknown;
         try {
@@ -71,6 +62,25 @@ export async function POST(request: NextRequest) {
             userLanguageLevel,
             userNativeLanguage,
         } = parsed.data;
+
+        // Refuse callers over the limit before calling OpenAI. Invalid requests never
+        // get here, so a typo does not use up one of the day's requests.
+        const clientIp = getClientIp(request.headers);
+        const minute = perMinuteLimiter(clientIp);
+        if (!minute.allowed) {
+            return tooManyRequests(
+                `Too many requests. Please wait ${minute.retryAfterSeconds} seconds and try again.`,
+                minute.retryAfterSeconds,
+            );
+        }
+        const day = perDayLimiter(clientIp);
+        if (!day.allowed) {
+            const hours = Math.ceil(day.retryAfterSeconds / 3600);
+            return tooManyRequests(
+                `You have reached the limit of ${PRACTICE_REQUESTS_PER_DAY} requests per day. Please try again in about ${hours} ${hours === 1 ? "hour" : "hours"}.`,
+                day.retryAfterSeconds,
+            );
+        }
 
         // Call backend to generate feedback
         const response = await generatePracticeFeedback({

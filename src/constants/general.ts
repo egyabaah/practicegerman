@@ -9,5 +9,5 @@ export const MIN_SENTENCE_LENGTH = 5;
 export const MAX_SENTENCE_LENGTH = 1000;
 
 // Per-IP limits on practice requests, which each call OpenAI
-export const PRACTICE_REQUESTS_PER_MINUTE = 6;
-export const PRACTICE_REQUESTS_PER_DAY = 60;
+export const PRACTICE_REQUESTS_PER_MINUTE = 2;
+export const PRACTICE_REQUESTS_PER_DAY = 6;
