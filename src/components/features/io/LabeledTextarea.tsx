@@ -14,6 +14,8 @@ interface LabeledTextareaProps {
     id?: string;
     name?: string;
     required?: boolean;
+    /** Maximum number of characters the user can enter */
+    maxLength?: number;
     testId?: string;
     /** Optional aria-label for stable test queries/accessibility */
     ariaLabel?: string;
@@ -30,6 +32,7 @@ export function LabeledTextarea({
     id,
     name,
     required,
+    maxLength,
     testId,
     ariaLabel
 }: LabeledTextareaProps) {
@@ -44,6 +47,7 @@ export function LabeledTextarea({
                 className={className}
                 name={name}
                 required={required}
+                maxLength={maxLength}
                 data-testid={testId}
                 aria-label={ariaLabel}
             />

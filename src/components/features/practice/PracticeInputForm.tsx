@@ -5,6 +5,7 @@ import { LabeledSelect } from "../io/LabeledSelect";
 import { LANGUAGE_METADATA } from "@/data/languages";
 import { LanguageLevel } from "@/enums/language-levels";
 import { LanguageCode } from "@/enums/language-codes";
+import { MAX_SENTENCE_LENGTH } from "@/constants/general";
 
 interface PracticeInputFormProps {
     targetSentence: string;
@@ -99,6 +100,7 @@ export const PracticeInputForm = ({
                 id="target-sentence"
                 className="h-32"
                 required={true}
+                maxLength={MAX_SENTENCE_LENGTH}
                 testId="textarea-target"
             />
             <LabeledTextarea
@@ -108,6 +110,7 @@ export const PracticeInputForm = ({
                 placeholder={`Write what you mean in your native language (${nativeLangDisplayName})...`}
                 id="native-sentence"
                 className="h-24"
+                maxLength={MAX_SENTENCE_LENGTH}
                 testId="textarea-native"
             />
 
