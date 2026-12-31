@@ -10,7 +10,7 @@ import TTSInitializer from "@/components/features/practice/TTSInitializer";
 import { LanguageCode } from "@/enums/language-codes";
 import { LanguageLevel } from "@/enums/language-levels";
 import { PlaybackService } from "@/services/playback/PlaybackService";
-import { DEFAULT_LANGUAGE_LEVEL, DEFAULT_NATIVE_LANGUAGE, DEFAULT_TARGET_LANGUAGE } from "@/constants/general";
+import { DEFAULT_LANGUAGE_LEVEL, DEFAULT_NATIVE_LANGUAGE, DEFAULT_TARGET_LANGUAGE, MIN_SENTENCE_LENGTH } from "@/constants/general";
 
 
 export default function PracticePage() {
@@ -57,8 +57,8 @@ export default function PracticePage() {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         // Validate input
-        if (!targetSentence.trim() || targetSentence.length < 5) {
-            setTargetSentenceError("Please enter a sentence with at least 5 characters");
+        if (!targetSentence.trim() || targetSentence.length < MIN_SENTENCE_LENGTH) {
+            setTargetSentenceError(`Please enter a sentence with at least ${MIN_SENTENCE_LENGTH} characters`);
             return;
         }
         setTargetSentenceError(null);
