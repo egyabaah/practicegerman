@@ -11,26 +11,6 @@ export function Footer() {
           </p>
         </div>
         <div className="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
-          <div className="flex items-center space-x-4">
-            <Link
-              href="/privacy"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              Terms
-            </Link>
-            <Link
-              href="/contact"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              Contact
-            </Link>
-          </div>
           <div className="flex items-center space-x-2">
             <Button variant="ghost" size="sm" asChild>
               <Link href="https://github.com/egyabaah/practicegerman" target="_blank" rel="noopener noreferrer">

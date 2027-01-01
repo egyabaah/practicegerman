@@ -50,7 +50,7 @@ describe("FeedbackSection", () => {
     });
 
     it("calls setTextDiv and play when voices are available and button clicked", async () => {
-        mockedPlaybackService.getAvailableVoices.mockResolvedValueOnce([{} as any]);
+        mockedPlaybackService.getAvailableVoices.mockResolvedValueOnce([{} as SpeechSynthesisVoice]);
         render(
             <FeedbackSection title="Section" enableAudio>
                 <p>Hallo Welt</p>

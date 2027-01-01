@@ -5,7 +5,6 @@ import { ConjugationRow } from "./ConjugationRow";
 interface ConjugationTableProps {
     verbConjugations: TVerbConjugations
 }
-/** TODO: Convert to i18n string */
 const noConjugationText = "Your verb conjugations are all on point. Good job."
 export const ConjugationTable = ({verbConjugations}: ConjugationTableProps) => {
     return (

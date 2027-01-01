@@ -73,15 +73,12 @@ describe("generatePracticeFeedback", () => {
 
         const { data: apiResponse, error: apiError } = await generatePracticeFeedback(request);
 
-        if (apiResponse) {
-            expect(apiError).toBeNull();
-            expect(apiResponse).toBeDefined();
-            expect(apiResponse.corrected_sentences).toBe("Ich bin Manuel. Ich gehe zur Schule.");
-            expect(apiResponse.conjugations[0].verb).toBe("gehen"); // check the verb name
-            expect(apiResponse.conjugations[0].conjugation[0].form).toBe("gehe"); // check the first form: for ich
-            expect(apiResponse.explanation_of_error).toMatch(/verb/i);
-        }
-
+        expect(apiError).toBeNull();
+        expect(apiResponse).not.toBeNull();
+        expect(apiResponse?.corrected_sentences).toBe("Ich bin Manuel. Ich gehe zur Schule.");
+        expect(apiResponse?.conjugations[0].verb).toBe("gehen"); // check the verb name
+        expect(apiResponse?.conjugations[0].conjugation[0].form).toBe("gehe"); // check the first form: for ich
+        expect(apiResponse?.explanation_of_error).toMatch(/verb/i);
     });
 
     it("should return an error object when OpenAI fails", async () => {

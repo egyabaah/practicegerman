@@ -41,11 +41,10 @@ export class PlaybackService {
         if (this.engine) {
             await this.engine.cleanup();
         }
-        if (engineType === PlaybackEngineType.TRACKPLAYER) {
-            // TODO: Implement TrackPlayerEngine and replace the line below
-            this.engine = new WASpeechSynthesis();
-        } else {
-            this.engine = new WASpeechSynthesis();
+        switch (engineType) {
+            case PlaybackEngineType.TTS:
+                this.engine = new WASpeechSynthesis();
+                break;
         }
     }
 
@@ -114,26 +113,11 @@ export class PlaybackService {
 
     /**
      * Sets the voice to be used for text playback.
-     * If the voiceId is not a number, it will be used to set the voice for the TTS engine.
-     * If the voiceId is a number, it will be used to set the voice for the TrackPlayer engine.
      * @param {string} voiceId - The id of the voice to set.
      * @returns {Promise<void>} - A promise that resolves when the voice has been set.
      */
     async setVoice(voiceId: string): Promise<void> {
         try {
-            const voiceIdInt = parseInt(voiceId);
-            if (isNaN(voiceIdInt)) {
-                // If voiceId is not a number, use TTS engine
-                if (!(this.engine instanceof WASpeechSynthesis)) {
-                    await this.setEngine(PlaybackEngineType.TTS);
-                }
-            } else {
-                // If voiceId is a number, use TrackPlayer engine
-                // if (!(this.engine instanceof TrackPlayerEngine)) {
-                //     await this.setEngine("tp");
-                // }
-                throw (new Error("Trackplayer unimplemented yet."))
-            }
             await this.engine?.setVoice(voiceId);
         } catch (error) {
             console.error("PSSV01: Error in setVoice:", error);
@@ -203,9 +187,4 @@ export class PlaybackService {
     async setPitch(pitch: number): Promise<void> {
         await this.engine?.setPitch(pitch);
     }
-
-    // async updateBookProgress(pageIndex: number, sentenceIndex: number){
-    //   await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex });
-    // }
-
 }

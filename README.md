@@ -1,62 +1,45 @@
-## PracticeGerman
+# PracticeGerman
 
-PracticeGerman is a web app that helps you improve your German language skills.
+A web app for practising German by writing. You write a few sentences, and an AI model corrects
+them, explains the mistakes and shows how a native speaker would say it.
 
-Unlike other language apps with fixed course content, we believe language learning should have no limits. That’s why we use state-of-the-art AI models to teach you German at  your own level and pace.
+Try it: [practicegerman.vercel.app](https://practicegerman.vercel.app/)
 
-We noticed that many learners finish structured courses but still struggle to communicate outside the textbook. **PracticeGerman** is built to complement your course and focus on what matters most:  *practice* .
+I built it because many learners finish a course and still find it hard to say something of their
+own. A good habit is to
+[describe your day in German every evening](https://www.youtube.com/watch?v=Mg9sF6JC5lk).
 
-💡 Inspired by a [YouTube video](https://www.youtube.com/watch?v=Mg9sF6JC5lk), we recommend using the app to  **describe your daily routine in German every evening** . Just write as much as you can, even if you’re unsure. The app will give you corrections, feedback, and native German alternatives.
+## What it does
 
-👉 Try the web app [here](https://practicegerman.vercel.app/)
+- Corrects your sentences, explains each mistake and gives a more natural version
+- Lists the vocabulary and verb conjugations from your text
+- Reads the feedback aloud and highlights each word as it is spoken
+- Lets you choose your level (A1 to C2), the language you are learning and the language you
+  already speak
 
-## Tech Stack
+## How it is built
 
-* **Next.js 15.5.3**
-* **Tailwind CSS**
-* **shadcn/ui + Radix UI**
-* **OpenAI API**
-* **Vercel** – hosting and deployment
-* **PostgreSQL (planned)** – database for storing resources and user progress
-* **Supabase (planned)** – backend and authentication
+- Next.js 15, React 19 and TypeScript, with Tailwind CSS and shadcn/ui
+- OpenAI API with structured output, so every answer has the same fields
+- Zod checks each request before it reaches the model
+- Limits for each visitor: 2 requests a minute and 6 a day
+- Vitest and React Testing Library
+- Hosted on Vercel
 
-## Running the app locally
+The limits are kept in memory on each server, so they slow down misuse but are not a strict cap.
 
-1. Install dependencies using:
-   ```
-   npm install
-   ```
-2. Create .env.local
-3. Get an API Key from openai
-4. Add your API Key to .env.local as:
-   ```
-   OPENAI_API_KEY=your_api_key_here
-   ```
-5. Run the development server:
+## Run it locally
+
+You need an OpenAI API key.
 
 ```bash
+npm install
+echo "OPENAI_API_KEY=your_api_key_here" > .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-## Implemented
+Run the tests:
 
-* [X] Homepage
-* [X] Sentence practice
-* [X] Backend supports multiple languages and can teach in multiple languages
-* [X] Feedback tuned for A1 users
-* [X] Extend UI to support multiple languages and dynamic language levels
-* [X] Add audio playback and word highlighting to practice feedback
-
-## TODO
-
-* [ ] Add unimplemented pages such as: about, contact, privacy, terms
-* [ ] Replace hardcoded strings with i18n
-* [ ] Add Authentication
-* [ ] Connect database (probably PostgreSQL from Supabase)
-* [ ] Add video lessons and resources
+```bash
+npm test
+```
