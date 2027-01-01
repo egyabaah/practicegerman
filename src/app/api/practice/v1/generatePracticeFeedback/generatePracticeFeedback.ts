@@ -30,7 +30,7 @@ export async function generatePracticeFeedback(practiceRequest: TPracticeRequest
         const instruction = getPracticeInstruction({targetLanguage, userLanguageLevel, userNativeLanguage});
         // Call OpenAI chat completion api with zod parsing for type safety
         const completion = await openai.chat.completions.parse({
-            model: "gpt-5-mini",
+            model: "gpt-6-luna",
             messages: [
                 { role: "system", content: instruction},
                 { role: "user", content: learnerSentence },
