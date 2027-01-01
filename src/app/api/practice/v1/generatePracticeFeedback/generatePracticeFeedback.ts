@@ -44,20 +44,10 @@ export async function generatePracticeFeedback(practiceRequest: TPracticeRequest
         const response: TPracticeResponse | null = completion.choices[0].message.parsed;
         // Handle error if response is null
         if (!response) {
-            // console.error("No response");
             return { data: null, error: "Sorry, we couldn't process your request. Please check your input and try again." };
         }
-        // console.log(response);
         return {data: response, error: null};
     } catch (error: unknown) {
-        // TODO: Save internal error details to DB
-        // await db.insert("errors", {
-        //     message: error.message,
-        //     stack: error.stack,
-        //     context: { learnerSentence, userId },
-        //     createdAt: new Date(),
-        // });
-
         // Map known OpenAI error types or fallback to generic message
         return { data: null, error: mapOpenAIError(error) };
     }

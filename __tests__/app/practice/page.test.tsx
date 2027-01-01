@@ -51,7 +51,7 @@ const mockFetchReject = {
 const mockGlobalFetch = (response: TPracticeFeedbackResult) => {
     vi.spyOn(global, "fetch").mockResolvedValue({
         json: async () => response,
-    } as any);
+    } as Response);
 };
 
 const fetchTimeout = 10000; // 1000ms

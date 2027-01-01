@@ -111,9 +111,6 @@ export default class WASpeechSynthesis extends PlaybackEngineBase {
                 // Fallback for chrome on android since there are no names provided for the voices
                 this.speechSynthesisUtterance.lang = chosenVoice.lang;
             }
-        } else {
-            // TODO: Add event emitter in future for production and rn environments and better UX
-
         }
 
     }

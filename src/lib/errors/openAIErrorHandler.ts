@@ -15,7 +15,6 @@ import {
 
 type TErrorWithStatus = Error & { code?: number; status?: number };
 
-// TODO: Replace i18n strings
 const GENERIC_PROD_ERROR = "An unexpected error occurred. Please try again later or contact support.";
 
 /** 
@@ -24,8 +23,6 @@ const GENERIC_PROD_ERROR = "An unexpected error occurred. Please try again later
  * 
  * @param error - The error to map
  * @returns A user-friendly error message
- * 
- * TODO: Replace hardcoded strings with i18n strings later
 */
 export function mapOpenAIError(error: unknown): string {
     if (error instanceof Error) {
@@ -84,7 +81,6 @@ export function mapOpenAIError(error: unknown): string {
             case 500: return "Something went wrong on our side. Please try again later.";
             case 503: return "Service unavailable or overloaded. Try again later.";
             default: {
-                // TODO: Add contact page
                 if (process.env.NODE_ENV === "production") {
                     // Display user friendly error in production.
                     return GENERIC_PROD_ERROR;

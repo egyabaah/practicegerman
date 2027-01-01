@@ -9,7 +9,7 @@
  * - Works directly with DOM nodes; callers pass the Element that contains the
  *   text that is currently being spoken.
  * - Uses CSS classes rather than inline styles so that themes can control the
- *   presentation in `styles/animations.css` or `styles/components.css`.
+ *   presentation in `styles/animations.css`.
  *
  * Contract
  * - `highlightSentence(element)` marks the entire container as active.

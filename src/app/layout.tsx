@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Practice German - Master the German Language",
-  description: "Learn German vocabulary, grammar, and conversation skills through interactive exercises and personalized learning paths.",
+  description: "Write sentences in German and get corrections, explanations and more natural ways to say them.",
 };
 
 export default function RootLayout({
